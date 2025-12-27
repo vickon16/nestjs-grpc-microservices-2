@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package todo;
+
+// The Todo item message definition.
+service TodoService {
+  // Creates a new todo item.
+  rpc CreateTodo (CreateTodoRequest) returns (Todo);
+  // Lists all todo items.
+  rpc GetAllTodos (Empty) returns (Todos);
+
+  // Retrieves a todo item by its ID.
+  // rpc GetTodo (GetTodoRequest) returns (GetTodoResponse);
+  // // Updates an existing todo item.
+  // rpc UpdateTodo (UpdateTodoRequest) returns (UpdateTodoResponse);
+  // // Deletes a todo item by its ID.
+  // rpc DeleteTodo (DeleteTodoRequest) returns (DeleteTodoResponse);
+
+}
+
+message CreateTodoRequest {
+  string description = 1;
+  bool   is_done     = 2;
+}
+
+message Todo {
+  string id          = 1;
+  string description = 3;
+  bool   is_done     = 4;
+}
+
+message Todos {
+  repeated Todo todos = 1;
+}
+
+message Empty {}

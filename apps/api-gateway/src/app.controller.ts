@@ -1,12 +1,18 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { AppService } from './app.service';
+import { CreateTodoRequest } from '@app/common';
 
-@Controller()
+@Controller('todos')
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  getTodos() {
+    return this.appService.getTodos();
+  }
+
+  @Post()
+  createTodo(@Body() createTodoDto: CreateTodoRequest) {
+    return this.appService.createTodo(createTodoDto);
   }
 }
